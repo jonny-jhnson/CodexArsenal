@@ -1,0 +1,50 @@
+# --- Secrets / credentials (never commit) ---
+# Codex/OpenAI OAuth tokens and any local auth material
+auth.json
+*.token
+*token*.json
+*.secret
+*.secrets
+.env
+.env.*
+secrets/
+*controller-key*.json
+*remote-control-key*.json
+remote-control-*.json
+*.private-key.json
+.codex-arsenal/
+**/.codex-arsenal/
+keys/
+**/keys/
+*.key
+*.pem
+*.p12
+*.pfx
+*controller*.clixml
+
+# --- PowerShell ---
+# Module output / packaging
+*.nupkg
+*.psd1.bak
+
+# --- Editor / IDE ---
+.vs/
+.vscode/
+*.code-workspace
+.idea/
+
+# --- OS noise ---
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+# macOS
+.DS_Store
+
+# --- Logs / temp ---
+*.log
+*.tmp
+tmp/
+temp/
+out/
