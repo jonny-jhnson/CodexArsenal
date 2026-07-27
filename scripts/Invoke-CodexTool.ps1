@@ -80,14 +80,17 @@ function Invoke-CodexTool {
     )
 
     try {
-        if (-not $SessionId) {
-            $SessionId = Connect-CodexMcp -AccessToken $AccessToken -AccountId $AccountId `
+        # Use a local: never reassign the [ValidateNotNullOrEmpty()] $SessionId param, since a
+        # stateless server yields an empty session and an empty header is correct (omitted).
+        $session = $SessionId
+        if (-not $session) {
+            $session = Connect-CodexMcp -AccessToken $AccessToken -AccountId $AccountId `
                 -AppsUrl $AppsUrl -ProtocolVersion $ProtocolVersion
         }
 
         (Invoke-CodexMcp -AccessToken $AccessToken -AccountId $AccountId `
             -AppsUrl $AppsUrl -ProtocolVersion $ProtocolVersion `
-            -Method 'tools/call' -SessionId $SessionId -Params @{
+            -Method 'tools/call' -SessionId $session -Params @{
                 name      = $Name
                 arguments = $Arguments
             }).Result

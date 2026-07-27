@@ -63,14 +63,17 @@ function Get-CodexTool {
     )
 
     try {
-        if (-not $SessionId) {
-            $SessionId = Connect-CodexMcp -AccessToken $AccessToken -AccountId $AccountId `
+        # Use a local: never reassign the [ValidateNotNullOrEmpty()] $SessionId param, since a
+        # stateless server yields an empty session and an empty header is correct (omitted).
+        $session = $SessionId
+        if (-not $session) {
+            $session = Connect-CodexMcp -AccessToken $AccessToken -AccountId $AccountId `
                 -AppsUrl $AppsUrl -ProtocolVersion $ProtocolVersion
         }
 
         (Invoke-CodexMcp -AccessToken $AccessToken -AccountId $AccountId `
             -AppsUrl $AppsUrl -ProtocolVersion $ProtocolVersion `
-            -Method 'tools/list' -Params @{} -SessionId $SessionId).Result.tools
+            -Method 'tools/list' -Params @{} -SessionId $session).Result.tools
     }
     catch {
         Write-Error "MCP tools/list request failed: $($_.Exception.Message)"

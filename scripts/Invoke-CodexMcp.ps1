@@ -113,9 +113,15 @@ function Invoke-CodexMcp {
         -ContentType 'application/json' -Body ($payload | ConvertTo-Json -Depth 12) `
         -UseBasicParsing -ErrorAction Stop
 
+    # HTTP header names are case-insensitive, but Invoke-WebRequest stores them in a
+    # case-sensitive dictionary (OrdinalComparer). Servers commonly return the session
+    # header lowercased ('mcp-session-id'), so match on the key case-insensitively.
     $resolvedSession = $SessionId
-    if ($response.Headers['Mcp-Session-Id']) {
-        $resolvedSession = [string]$response.Headers['Mcp-Session-Id']
+    foreach ($key in $response.Headers.Keys) {
+        if ($key -eq 'Mcp-Session-Id') {
+            $resolvedSession = [string]($response.Headers[$key] | Select-Object -First 1)
+            break
+        }
     }
 
     $parsed = $null
